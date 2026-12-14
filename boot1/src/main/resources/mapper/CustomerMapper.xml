@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+    <mapper namespace="com.example.boot1.mapper.CustomerMapper">
+
+        <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+            INSERT INTO customer (name, phone, id_card, credit_score, status)
+            VALUES (#{name}, #{phone}, #{idCard}, #{creditScore}, #{status})
+        </insert>
+
+        <select id="selectById" resultType="com.example.boot1.entity.Customer">
+            SELECT id, name, phone, id_card AS idCard, credit_score AS creditScore,
+            status, create_time AS createTime, update_time AS updateTime
+            FROM customer WHERE id = #{id}
+        </select>
+
+        <select id="selectAll" resultType="com.example.boot1.entity.Customer">
+            SELECT id, name, phone, id_card AS idCard, credit_score AS creditScore,
+            status, create_time AS createTime, update_time AS updateTime
+            FROM customer
+        </select>
+
+        <update id="update">
+            UPDATE customer
+            SET name = #{name}, phone = #{phone}, id_card = #{idCard},
+            credit_score = #{creditScore}, status = #{status}
+            WHERE id = #{id}
+        </update>
+
+        <delete id="deleteById">
+            DELETE FROM customer WHERE id = #{id}
+        </delete>
+    </mapper>
